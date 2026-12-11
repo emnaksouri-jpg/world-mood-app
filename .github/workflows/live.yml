@@ -1,0 +1,25 @@
+name: Live mood update  # nom affiché dans l'onglet Actions
+
+on:  # déclencheurs du workflow
+  schedule:  # exécution planifiée
+    - cron: "*/15 * * * *"  # toutes les 15 minutes (heure UTC)
+  workflow_dispatch: {}  # permet aussi de le lancer à la main (bouton Run workflow)
+
+concurrency:  # évite deux exécutions en même temps
+  group: live-mood  # nom du groupe
+  cancel-in-progress: false  # on laisse finir l'exécution en cours
+
+jobs:  # liste des jobs
+  update:  # un seul job
+    runs-on: ubuntu-latest  # machine Linux fournie par GitHub
+    timeout-minutes: 10  # arrêt automatique si le job dépasse 10 minutes
+    steps:  # étapes du job
+      - uses: actions/checkout@v4  # récupère le code du dépôt
+      - uses: actions/setup-python@v5  # installe Python
+        with:  # options
+          python-version: "3.12"  # version de Python
+      - run: pip install pandas supabase  # installe les deux bibliothèques nécessaires
+      - run: python scripts/live_update.py  # lance le script
+        env:  # variables d'environnement lues par le script
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}  # adresse du projet Supabase
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}  # clé secrète Supabase
