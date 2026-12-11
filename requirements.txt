@@ -1,11 +1,4 @@
-[theme]
-base = "dark"
-primaryColor = "#5fb7aa"
-backgroundColor = "#0d1623"
-secondaryBackgroundColor = "#142235"
-textColor = "#eef1f6"
-font = "sans serif"
-
-[client]
-toolbarMode = "minimal"
-
+streamlit
+pandas
+plotly
+supabase
